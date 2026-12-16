@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "base": "2026-12-16-seed",
+  "revision": "2026-12-16-r1",
+  "source": "Paczka użytkownika; zmiany potwierdzone przez KingOfSat i OpenATV (11.12.2026)",
+  "ops": [
+    {
+      "op": "rename",
+      "key": "3e1d:820000:2ee0:13e",
+      "old": "Sundance HD",
+      "name": "FilmMania HD"
+    },
+    {
+      "op": "rename",
+      "key": "3d77:820000:2c88:13e",
+      "old": "NUTA TV",
+      "name": "Music TV"
+    }
+  ]
+}
