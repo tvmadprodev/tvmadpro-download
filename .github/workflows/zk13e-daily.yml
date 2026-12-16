@@ -1,0 +1,30 @@
+name: ZK 13E daily channel check
+on:
+  schedule:
+    - cron: '15 6 * * *'
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/zk13e-daily.yml'
+permissions:
+  contents: write
+concurrency:
+  group: zk13e-daily
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare Hot Bird technical data
+        run: python3 zk13e/check_daily.py
+      - name: Publish status and reviewed channel delta
+        run: |
+          git config user.name 'zk13e-update[bot]'
+          git config user.email 'zk13e-update[bot]@users.noreply.github.com'
+          git add -A zk13e
+          if ! git diff --cached --quiet; then
+            git commit -m "ZK 13E: daily source check"
+            git push
+          fi
