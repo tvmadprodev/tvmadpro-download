@@ -6,6 +6,9 @@ on:
   push:
     paths:
       - '.github/workflows/zk13e-daily.yml'
+      - 'zk13e/approved.json'
+      - 'zk13e/pending-r2.zlib'
+      - 'zk13e/check_daily.py'
 permissions:
   contents: write
 concurrency:

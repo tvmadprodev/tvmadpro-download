@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Monitor technical DVB facts. Do not publish unverified changes to receiver lists."""
-import datetime, json, pathlib, re, urllib.request
+import datetime, json, pathlib, re, urllib.request, zlib, hashlib
 P=pathlib.Path(__file__).resolve().parent
 URL='https://raw.githubusercontent.com/openatv/enigma2-plugin-settings-defaultsat/master/etc/enigma2/lamedb'
 GROUPS=('Polska Full','Bajki','Filmy','Sport','Muzyka','Wiadomości','Ultra HD','Polska FTA','FTA 13E')
@@ -45,6 +45,22 @@ def compare(old,new):
         if a and b and a[1]!=b[1]:name+=' → '+b[1]
         out.append(typ+': '+name+' | '+', '.join(gs)+' | SID '+str(int(k.split(':')[0],16)))
     return out
+def publish(d,m):
+    if d.get('schema')!=1 or not isinstance(d.get('revision'),str) or d['revision']<=m['revision']:raise ValueError('Invalid or older revision')
+    t,s,b=d['transponders'],d['services'],d['bouquets']
+    if len(b)!=9 or not 1<=len(s)<=3000 or len(t)>500:raise ValueError('Invalid list size')
+    for k,v in t.items():
+        if not re.fullmatch(r'[0-9a-f]+:[0-9a-f]+:[0-9a-f]+',k) or int(k.split(':')[0],16)>>16!=130 or not re.fullmatch(r's:[0-9:,-]+',v) or int(v.split(':')[5])!=130:raise ValueError('Invalid transponder')
+    for k,v in s.items():
+        if not re.fullmatch(r'[0-9a-f]+:[0-9a-f]+:[0-9a-f]+:[0-9a-f]+',k) or ':'.join(k.split(':')[1:]) not in t or len(v)!=4 or v[0] not in (1,17,22,24,25,27,31,32,195) or any(not isinstance(x,str) or any(c in x for c in ('\n','\r','\x00')) for x in v[1:]) or not re.fullmatch(r'[0-9:]*',v[3]):raise ValueError('Invalid service')
+    for a in b:
+        if len(a)!=len(set(a)) or any(k not in s for k in a):raise ValueError('Invalid bouquet')
+    if any(not set(b[i])<=set(b[0]) for i in range(1,8)) or not set(b[7])<=set(b[8]):raise ValueError('Inconsistent bouquets')
+    if d['revision']=='2026-12-16-r2':
+        banned={'140d:820000:5dc:13e','140e:820000:5dc:13e','140f:820000:5dc:13e','1410:820000:5dc:13e','1139:820000:2af8:71','1c97:820000:1ce8:71'}
+        if banned&set(s) or s['1cbe:820000:1ce8:71'][1]!='Polsat News Polityka' or s['290c:820000:1edc:71'][1]!='Wydarzenia 24 HD' or [len(x) for x in b]!=[205,17,43,36,17,11,7,23,248]:raise ValueError('Unexpected reviewed contents')
+    save('latest.json',d);m['revision']=d['revision'];m['kind']='full';m['available']=True
+    m['notice']='Zatwierdzona lista '+d['revision']+' | kolejność z listy użytkownika.'
 def main():
     m=load('manifest.json');stamp=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds')
     req=urllib.request.Request(URL,headers={'User-Agent':'ZK13E-technical-monitor/0.1'})
@@ -57,13 +73,18 @@ def main():
     m['checked_utc']=stamp
     m['candidates']=list(dict.fromkeys(m.get('candidates',[])+diff))[-500:]
     m['notice']='Sprawdzono źródło OpenATV: '+stamp[:10]+'. Zmiany wymagające weryfikacji: '+str(len(m['candidates']))
-    # Optional reviewed cumulative delta. Never auto-remove from a single external source.
+    # Publish only reviewed complete snapshots; retain the approved bouquet order.
+    pending=P/'pending-r2.zlib'
     approved=P/'approved.json'
-    if approved.is_file():
-        patch=json.loads(approved.read_text());current=load('latest.json')
-        if patch.get('schema')!=1 or patch.get('base')!=current['base'] or not isinstance(patch.get('revision'),str) or patch['revision']<=current['revision'] or not isinstance(patch.get('ops'),list) or len(patch['ops'])>1000:raise ValueError('Invalid reviewed delta')
-        for op in patch['ops']:
-            if not re.fullmatch(r'[0-9a-f]+:[0-9a-f]+:[0-9a-f]+:[0-9a-f]+',op['key']) or op['op'] not in ('rename','remove','upsert'):raise ValueError('Invalid operation')
-        save('latest.json',patch);m['revision']=patch['revision'];approved.unlink()
+    if pending.is_file():
+        data=zlib.decompress(pending.read_bytes())
+        if hashlib.sha256(data).hexdigest()!='402313332001c383d5b621b361e1ee5175d9ebdec3abd68d100097815da4a04b':raise ValueError('Reviewed snapshot checksum mismatch')
+        snapshot=json.loads(data)
+        publish(snapshot,m)
+        pending.unlink()
+    elif approved.is_file():
+        snapshot=json.loads(approved.read_text())
+        publish(snapshot,m)
+        approved.unlink()
     save('observed.json',new);save('manifest.json',m)
 if __name__=='__main__':main()
