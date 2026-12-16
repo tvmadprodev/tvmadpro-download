@@ -1,8 +1,9 @@
 {
-  "schema": 1,
-  "kind": "patch",
   "available": true,
+  "candidates": [],
+  "checked_utc": "2026-12-16T04:20:26+00:00",
+  "kind": "patch",
+  "notice": "Sprawdzono źródło OpenATV: 2026-12-16. Zmiany wymagające weryfikacji: 0",
   "revision": "2026-12-16-r1",
-  "notice": "Dane bazowe + dwie zweryfikowane zmiany; monitoring źródła w przygotowaniu.",
-  "candidates": []
+  "schema": 1
 }
