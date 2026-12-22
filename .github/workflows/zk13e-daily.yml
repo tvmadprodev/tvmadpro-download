@@ -1,7 +1,9 @@
 name: ZK 13E daily channel check
 on:
   schedule:
-    - cron: '0 2 * * 2,5'
+    - cron: '17 0 * * 2,5'
+      timezone: 'Europe/London'
+    - cron: '43 1 * * 2,5'
       timezone: 'Europe/London'
   workflow_dispatch:
   push:
@@ -21,9 +23,35 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+        with:
+          # A queued schedule may have been created before the first check published.
+          ref: ${{ github.event_name == 'schedule' && 'main' || github.sha }}
+      - name: Check for a successful run today (UK)
+        if: github.event_name == 'schedule'
+        id: daily
+        shell: python
+        run: |
+          import json, os
+          from datetime import datetime
+          from pathlib import Path
+          from zoneinfo import ZoneInfo
+
+          london = ZoneInfo("Europe/London")
+          stamp = json.loads(Path("zk13e/manifest.json").read_text()).get("checked_utc")
+          try:
+              checked = datetime.fromisoformat(stamp)
+          except (TypeError, ValueError):
+              checked = None
+          now = datetime.now(london)
+          if checked and checked.tzinfo and checked <= now and checked.astimezone(london).date() == now.date():
+              print(f"Already checked at {stamp}. Skipping scheduled duplicate.")
+              with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+                  print("skip=true", file=output)
       - name: Compare Hot Bird technical data
+        if: steps.daily.outputs.skip != 'true'
         run: python3 zk13e/check_daily.py
       - name: Publish status and reviewed channel delta
+        if: steps.daily.outputs.skip != 'true'
         run: |
           git config user.name 'zk13e-update[bot]'
           git config user.email 'zk13e-update[bot]@users.noreply.github.com'
