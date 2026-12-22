@@ -25,7 +25,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           # A queued schedule may have been created before the first check published.
-          ref: ${{ github.event_name == 'schedule' && 'main' || github.sha }}
+          ref: ${{ github.ref }}
       - name: Check for a successful run today (UK)
         if: github.event_name == 'schedule'
         id: daily
