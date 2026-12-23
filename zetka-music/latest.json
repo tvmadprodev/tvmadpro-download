@@ -1,9 +1,9 @@
 {
   "approved": true,
   "package": "com.tvmadpro.zetkamusic.audio",
-  "version": "0.1.14",
-  "versionCode": 15,
-  "url": "https://raw.githubusercontent.com/tvmadprodev/tvmadpro-download/main/zetka-music/releases/ZetKa-Music-0.1.14.apk",
-  "sha256": "85be1ffa4de2ec95d8c93c4323add97a6f6e5a0aa958a70ef5f4d82252a24f9a",
-  "notes": "Nowe źródła: SoundCloud, Audius i YouTube Music. Wybór aktywnych źródeł w menu ZK, oddzielne wyniki i oznaczenia oraz szybsze przygotowywanie audio YouTube."
+  "version": "0.1.15",
+  "versionCode": 16,
+  "url": "https://raw.githubusercontent.com/tvmadprodev/tvmadpro-download/main/zetka-music/releases/ZetKa-Music-0.1.15.apk",
+  "sha256": "1381c97cb5a6fa7fc80da3fe2a9774f38f0de88761f642e60e5dee6580ecc944",
+  "notes": "Nowy wspólny odtwarzacz audio/wideo, szybsze przygotowanie DASH według NewPipe, przełączanie Poster/Wideo bez drugiego odtwarzacza oraz poprawione wyszukiwanie SoundCloud."
 }
