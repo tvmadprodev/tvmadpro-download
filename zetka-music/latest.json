@@ -1,9 +1,9 @@
 {
   "approved": true,
   "package": "com.tvmadpro.zetkamusic.audio",
-  "version": "0.1.16",
-  "versionCode": 17,
-  "url": "https://raw.githubusercontent.com/tvmadprodev/tvmadpro-download/main/zetka-music/releases/ZetKa-Music-0.1.16.apk",
-  "sha256": "ff8f65a830bf3579fa8489347076ff6f66d208b3ad19de2cd6c85de31e75f2b9",
-  "notes": "Poprawione odtwarzanie nagrań SoundCloud (nowy serwer HLS) i wyraźniejsze postery SoundCloud. Reszta aplikacji bez zmian."
+  "version": "0.1.17",
+  "versionCode": 18,
+  "url": "https://raw.githubusercontent.com/tvmadprodev/tvmadpro-download/main/zetka-music/releases/ZetKa-Music-0.1.17.apk",
+  "sha256": "d2699477693b7f500fa6b101e0b8514f3d0b7925a7ee7983de843c50fb30659b",
+  "notes": "ZetKa Stats i animowane ZetKa Replay: rzeczywisty czas słuchania ze wszystkich źródeł, także w tle, rankingi TOP 5, wykresy, podsumowanie tygodnia oraz roku. Dane osobne dla profili, zachowywane przy aktualizacji. Dotychczasowy odtwarzacz i pobieranie bez zmian."
 }
