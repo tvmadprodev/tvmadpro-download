@@ -1,9 +1,9 @@
 {
   "approved": true,
   "package": "com.tvmadpro.zetkamusic.audio",
-  "version": "0.1.12",
-  "versionCode": 13,
-  "url": "https://raw.githubusercontent.com/tvmadprodev/tvmadpro-download/main/zetka-music/releases/ZetKa-Music-0.1.12.apk",
-  "sha256": "707719e7e16e3bb59498d46e48531daabe199192ac8ae19054bb2e0365eb8575",
-  "notes": "Drobne poprawki kosmetyczne i usprawnienia."
+  "version": "0.1.13",
+  "versionCode": 14,
+  "url": "https://raw.githubusercontent.com/tvmadprodev/tvmadpro-download/main/zetka-music/releases/ZetKa-Music-0.1.13.apk",
+  "sha256": "95d91b9bf63102b0c9b51fa7200ceeb2ddf721e21d0fa12f8d70cadd8e1378df",
+  "notes": "Szybsze uruchamianie muzyki, odtwarzanie bez opuszczania listy i ustawienie spektrum w menu ZK."
 }
