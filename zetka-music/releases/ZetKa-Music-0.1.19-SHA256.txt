@@ -1,0 +1,2 @@
+0ea7f60fd4a7ac4393cd202f33dc30a82c8a4c3a1de16fdcd23d9b8bec9f1b79  ZetKa-Music-0.1.19.apk
+29ecf0b8f3c70096fee730770b12f5b8657e2b2a9e8a7a680fb01b52cc5be964  ZetKa-Music-0.1.19-SOURCES.zip

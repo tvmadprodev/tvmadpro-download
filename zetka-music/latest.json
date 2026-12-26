@@ -1,9 +1,9 @@
 {
   "approved": true,
   "package": "com.tvmadpro.zetkamusic.audio",
-  "version": "0.1.18",
-  "versionCode": 19,
-  "url": "https://raw.githubusercontent.com/tvmadprodev/tvmadpro-download/main/zetka-music/releases/ZetKa-Music-0.1.18.apk",
-  "sha256": "39170eaf4745701654e8b8fe6b9f48d20d034591ec3accf9a3a2d058677673e4",
-  "notes": "Edycja kolejności i wyszukiwanie w ulubionych oraz własnych playlistach. Poprawione rozpoznawanie wykonawców, ręczna korekta i zachowanie dotychczasowych statystyk. Większy bufor, automatyczne ponowienie po przerwaniu połączenia bez utraty pozycji oraz poprawki niezawodności SoundCloud."
+  "version": "0.1.19",
+  "versionCode": 20,
+  "url": "https://raw.githubusercontent.com/tvmadprodev/tvmadpro-download/main/zetka-music/releases/ZetKa-Music-0.1.19.apk",
+  "sha256": "0ea7f60fd4a7ac4393cd202f33dc30a82c8a4c3a1de16fdcd23d9b8bec9f1b79",
+  "notes": "Ulubione i własne playlisty: przytrzymaj utwór i przeciągnij do nowej pozycji. Płynne animacje, automatyczne przewijanie, aktualizacja numerów i zapis po puszczeniu. Zachowano zmianę pozycji przez wpisanie numeru. Pozostałe funkcje bez zmian."
 }
