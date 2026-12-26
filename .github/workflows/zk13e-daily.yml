@@ -1,11 +1,9 @@
-name: ZK 13E daily channel check
+name: ZK 13E weekly channel check
 on:
   schedule:
-    - cron: '17 0 * * 5'
+    - cron: '8 21 * * 4'
       timezone: 'Europe/London'
-    - cron: '43 1 * * 5'
-      timezone: 'Europe/London'
-    - cron: '8 19 25 12 *'
+    - cron: '23 22 * * 4'
       timezone: 'Europe/London'
   workflow_dispatch:
   push:
@@ -28,7 +26,7 @@ jobs:
         with:
           # A queued schedule may have been created before the first check published.
           ref: ${{ github.ref }}
-      - name: Check for a successful run today (UK)
+      - name: Check for a published result since Thursday 21:08 (UK)
         if: github.event_name == 'schedule'
         id: daily
         env:
@@ -36,7 +34,7 @@ jobs:
         shell: python
         run: |
           import json, os
-          from datetime import datetime
+          from datetime import datetime, timedelta
           from pathlib import Path
           from zoneinfo import ZoneInfo
 
@@ -48,14 +46,13 @@ jobs:
               checked = None
           now = datetime.now(london)
           print(f"Schedule: {os.environ['CHECK_CRON']}, UK start: {now.isoformat()}")
-          skip = bool(checked and checked.tzinfo and checked <= now and checked.astimezone(london).date() == now.date())
-          if os.environ["CHECK_CRON"] == "8 19 25 12 *":
-              # One evening test only, even if the scheduler delivers it late.
-              start = datetime(2026, 12, 25, 19, 8, tzinfo=london)
-              end = datetime(2026, 12, 26, 12, tzinfo=london)
-              skip = not (start <= now < end) or bool(checked and checked.tzinfo and start <= checked <= now)
-          if skip:
-              print(f"Skipping duplicate or expired schedule. Last check: {stamp}.")
+          # Both scheduled triggers share one window, including after midnight.
+          start = (now - timedelta(days=(now.weekday() - 3) % 7)).replace(
+              hour=21, minute=8, second=0, microsecond=0)
+          if now < start:
+              start -= timedelta(days=7)
+          if checked and checked.tzinfo and start <= checked <= now:
+              print(f"Skipping duplicate schedule. Last check: {stamp}.")
               with open(os.environ["GITHUB_OUTPUT"], "a") as output:
                   print("skip=true", file=output)
       - name: Compare Hot Bird technical data
