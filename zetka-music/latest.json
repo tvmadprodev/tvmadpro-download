@@ -1,9 +1,9 @@
 {
   "approved": true,
   "package": "com.tvmadpro.zetkamusic.audio",
-  "version": "0.1.19",
-  "versionCode": 20,
-  "url": "https://raw.githubusercontent.com/tvmadprodev/tvmadpro-download/main/zetka-music/releases/ZetKa-Music-0.1.19.apk",
-  "sha256": "0ea7f60fd4a7ac4393cd202f33dc30a82c8a4c3a1de16fdcd23d9b8bec9f1b79",
-  "notes": "Ulubione i własne playlisty: przytrzymaj utwór i przeciągnij do nowej pozycji. Płynne animacje, automatyczne przewijanie, aktualizacja numerów i zapis po puszczeniu. Zachowano zmianę pozycji przez wpisanie numeru. Pozostałe funkcje bez zmian."
+  "version": "0.1.20",
+  "versionCode": 21,
+  "url": "https://raw.githubusercontent.com/tvmadprodev/tvmadpro-download/main/zetka-music/releases/ZetKa-Music-0.1.20.apk",
+  "sha256": "7087d5f995b2c0b4ae5606b4a3ddf464305351eddf6033c2516496a27371d37b",
+  "notes": "Poprawiono odtwarzanie i buforowanie audio, odzyskiwanie po błędach oraz rozpoznawanie wykonawców w nowych i zapisanych utworach. Dodano diagnostykę odtwarzania. Poster wybiera audio; wideo przygotowywane jest na żądanie."
 }
