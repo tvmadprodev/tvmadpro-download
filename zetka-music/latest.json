@@ -1,9 +1,9 @@
 {
   "approved": true,
   "package": "com.tvmadpro.zetkamusic.audio",
-  "version": "0.1.20",
-  "versionCode": 21,
-  "url": "https://raw.githubusercontent.com/tvmadprodev/tvmadpro-download/main/zetka-music/releases/ZetKa-Music-0.1.20.apk",
-  "sha256": "7087d5f995b2c0b4ae5606b4a3ddf464305351eddf6033c2516496a27371d37b",
-  "notes": "Poprawiono odtwarzanie i buforowanie audio, odzyskiwanie po błędach oraz rozpoznawanie wykonawców w nowych i zapisanych utworach. Dodano diagnostykę odtwarzania. Poster wybiera audio; wideo przygotowywane jest na żądanie."
+  "version": "0.1.21",
+  "versionCode": 22,
+  "url": "https://raw.githubusercontent.com/tvmadprodev/tvmadpro-download/main/zetka-music/releases/ZetKa-Music-0.1.21.apk",
+  "sha256": "d7dae4f579318f39916aefbdd60a6fa7248f3ca44e88d3f003eb88ee0fbfbb1e",
+  "notes": "Usprawniono automatyczne przejścia między utworami, wstępne buforowanie następnego nagrania i odzyskiwanie transmisji. Poprawiono automatyczne rozpoznawanie wykonawców w zapisanych utworach, playlistach, ulubionych i statystykach."
 }
