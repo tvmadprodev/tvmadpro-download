@@ -1,9 +1,9 @@
 {
   "approved": true,
   "package": "com.tvmadpro.zetkamusic.audio",
-  "version": "0.1.22",
-  "versionCode": 23,
-  "url": "https://raw.githubusercontent.com/tvmadprodev/tvmadpro-download/main/zetka-music/releases/ZetKa-Music-0.1.22.apk",
-  "sha256": "7c7f8e00c0b1416c13fade180bff22a0fe9958f61611da97a74e2d78becb90b2",
-  "notes": "W menu ZK dodano Uaktualnij dane wykonawców. Sprawdza zapisane nagrania YouTube i YouTube Music, ulubione, playlisty, historię i statystyki, z postępem, anulowaniem oraz ochroną odtwarzania. Silnik odtwarzania i pobierania bez zmian."
+  "version": "0.1.23",
+  "versionCode": 24,
+  "url": "https://raw.githubusercontent.com/tvmadprodev/tvmadpro-download/main/zetka-music/releases/ZetKa-Music-0.1.23.apk",
+  "sha256": "50e8b09babf450ad782939533f1a3dd897ce6eaf9a8fb46bb9dd5cb7abd2097d",
+  "notes": "Skuteczniejsze uzupełnianie brakujących nazw wykonawców, opcjonalne porządkowanie potwierdzonych tytułów oraz duże profesjonalne okładki ładowane w tle. Poprawne dane, miniatury list, odtwarzanie i pobieranie bez zmian."
 }

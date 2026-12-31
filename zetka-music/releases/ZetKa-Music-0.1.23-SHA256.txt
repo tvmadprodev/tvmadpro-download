@@ -1,0 +1,2 @@
+50e8b09babf450ad782939533f1a3dd897ce6eaf9a8fb46bb9dd5cb7abd2097d  ZetKa-Music-0.1.23.apk
+3257c518f2e4c45f595fb00a2d53559410d603e411d7c70c0f22e20e9bfde306  ZetKa-Music-0.1.23-SOURCES.zip
